@@ -1,4 +1,8 @@
+node_modules
+dist
+*.local
 .DS_Store
-node_modules/
-npm-debug.log
-.idea
+coverage
+*.tsbuildinfo
+test-results
+playwright-report

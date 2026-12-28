@@ -1,0 +1,32 @@
+import DOMPurify from 'dompurify'
+export const clean = (html: string) =>
+  DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: [
+      'p',
+      'br',
+      'strong',
+      'b',
+      'i',
+      'em',
+      'u',
+      's',
+      'strike',
+      'code',
+      'pre',
+      'blockquote',
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'h5',
+      'h6',
+      'ul',
+      'ol',
+      'li',
+      'img',
+      'a',
+      'hr',
+    ],
+    ALLOWED_ATTR: ['src', 'href', 'alt', 'title', 'start'],
+    ALLOW_DATA_ATTR: false,
+  })

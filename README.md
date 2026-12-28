@@ -1,67 +1,90 @@
-# vue2-management-platform（请点右上角star）
-vue2.0 + elementUI 后台管理平台
-访问： https://suweiteng.github.io/vue2-management-platform
+# Vue 管理平台 2.0
 
-# 概述
-最近学习vue2.0和elementUI的使用，在各种文档的帮助下，尝试编写了一个后台管理平台。
-目前数据采用mock.js模拟，比较简略。后续会进行细化并增加登录等功能。
-# 依赖项版本
-  
-     更新：vue已升级至2.5.X，elementUI已升级至2.2，其他相关依赖也已升级，
-     具体请参考https://github.com/suweiteng/vue2-management-platform/blob/master/package.json
-     
-     
-# 特别提醒
- 为了便于项目在github pages直接在线预览，部分配置与本地运行配置不一样。目前有2处，代码中已有详细说明，遇到问题可自行修改：
- 
- 一是在`config/index.js`中的`assetsPublicPath: '/vue2-management-platform/'`,本地打包可改为`assetsPublicPath: '/'`
- 
- 二是在UE编辑器的配置`static/UE/ueditor.config.js`中，本地开发写`window.UEDITOR_HOME_URL = "/static/UE/"`即可。
-# 更新
-### 增加富文本编辑器(beta1.6)
+一个可直接运行、方便拆用的中文后台管理模板。仓库沿用原名 `vue2-management-platform`。新版使用 **Vue 3 + TypeScript**，需要 Vue 2 和 UEditor 的项目可查看 `1.0` 分支（原提交 `851ea9e`）。
 
-2017年7月11日：集成Ueditor富文本编辑器，作为公共组件。
+![工作台，展示订单指标、成交趋势、分类与待办](docs/dashboard.png)
 
-2017年7月13日：编辑器支持同页面多次调用。
+[深色模式](docs/dark.png) · [富文本编辑器](docs/editor.png) · [表单设计](docs/form.png) · [接入业务系统](docs/integration.md)
 
-2018年1月23日：编辑器支持小功能：获取纯文本(解决[博客](http://www.cnblogs.com/dmcl/p/7152711.html/ "博客")中40L评论的疑问)。
+## 快速开始
 
-教程：http://www.cnblogs.com/dmcl/p/7152711.html
+推荐使用 Node.js 24 和 npm。在包含本文件的项目根目录执行以下命令。
 
-效果如下：
-![](http://images2015.cnblogs.com/blog/1023587/201707/1023587-20170711213454306-1844528970.png)
-在线体验本功能：https://suweiteng.github.io/vue2-management-platform/#/editor
-
-### 版本升级(beta2.0)  
-
-2018年2月25日：vue已升级至2.5.X，elementUI已升级至2.2，其他相关依赖也已升级。(beta2.0)  
-
-效果如下：![](https://images2018.cnblogs.com/blog/1023587/201802/1023587-20180226174230802-1767157998.png)
-
-
-2018年2月26日：增加打包分析webpack-bundle-analyzer；优化导出功能。(beta2.1)  
-
-2018年4月2日：修复ElementUI升级2.x引起的弹窗问题:[issue 10](https://github.com/suweiteng/vue2-management-platform/issues/10) 
-
- 
- 
-# 截图预览
-![](http://images2015.cnblogs.com/blog/1023587/201704/1023587-20170417163412243-1686976549.png)
-![](http://images2015.cnblogs.com/blog/1023587/201704/1023587-20170417163442727-1202100665.png)
-![](http://images2015.cnblogs.com/blog/1023587/201704/1023587-20170417163508102-673769802.png)
-![](http://images2015.cnblogs.com/blog/1023587/201704/1023587-20170424111627287-2091967244.gif)
-## Build Setup
-
-``` bash
-# install dependencies
-npm install
-
-# serve with hot reload at localhost:8080
+```sh
+npm ci
 npm run dev
-
-# build for production with minification
-npm run build
 ```
-请点右上角star，谢谢
 
-![](https://images2018.cnblogs.com/blog/1023587/201802/1023587-20180226133036435-1544066188.png)
+打开终端显示的本地地址。首次访问自动进入管理员演示，无需数据库、API 密钥或账号注册。
+
+1. 从工作台新建一笔今天的订单，状态选“已完成”。回到工作台查看金额变化，再从客户管理打开该客户的订单明细。
+2. 在内容管理中新建文章并输入正文，刷新后选择“继续编辑”。点击“发布到本地”可在当前浏览器预览。
+3. 在表单设计中增加字段，保存设计后填写并提交。展开提交记录查看结果，或导出 JSON 在自己的页面复用。
+4. 点击右上角头像切换为运营或访客，比较菜单和操作按钮。按 Ctrl / ⌘ + K 搜索页面、订单或文章。
+5. 用管理员账号进入偏好设置，可导出业务数据或重置演示。重置会覆盖当前浏览器中的业务记录和暂存文章。
+
+> **数据边界**　这是前端模板。演示账号可自由切换，所有业务数据保存在当前站点的 localStorage 中。不同端口、设备和浏览器的数据独立。请使用模拟数据。真实业务需接入服务器身份验证、授权、存储和审计。导出的全量 JSON 供查看和迁移使用，页面仅支持导入订单 CSV。
+
+## 功能地图
+
+| 页面       | 已实现的操作                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| 工作台     | 7 / 14 / 30 天对比、成交曲线、订单分类、最近订单、完成待办                                       |
+| 订单管理   | 详情、增删改查、按日期和状态筛选、排序、分页、显示列选择、批量更新与删除、CSV 导入导出、手机卡片 |
+| 客户管理   | 按客户名称汇总成交额和订单数，查看明细、排序、导出                                               |
+| 任务看板   | 拖动改变进度、点击编辑、负责人筛选、优先级、到期提醒                                             |
+| 内容管理   | Tiptap 图文编辑、链接、列表、代码块、撤销、预览、暂存、草稿和本地发布                            |
+| 表单设计   | 文本、多行文本、数字、日期、单选、多选、开关，支持排序、必填、实时预览、提交记录                 |
+| 成员与权限 | 新增演示成员、改角色、停用与启用，菜单、路由、按钮和本地写入权限联动                             |
+| 操作日志   | 最近 300 条业务变更、按日期或操作人搜索、CSV 导出                                                |
+| 偏好设置   | 标题、深色模式、折叠菜单、紧凑控件、数据导出与重置                                               |
+
+工作台按下单日期比较等长的本期和上期，金额只统计已完成订单。订单总数包含取消订单，客户数按名称去重。下方最新订单与待办独立于日期筛选。
+
+### 订单 CSV
+
+先在订单页导出文件获取模板。勾选时导出所选记录，未勾选时导出全部筛选结果。批量操作限当前页。手机卡片以单笔操作为主。
+
+```csv
+订单号,客户,产品,分类,金额,日期,状态,备注
+DEMO-001,示例工作室,团队年费,软件订阅,1299.50,2026-01-20,已完成,首次订阅
+```
+
+使用 UTF-8 编码，保留表头和列顺序。每批最多 2,000 条且不超过 2 MB。订单号必须唯一，金额为正数，最多两位小数。分类可用软件订阅、技术服务、硬件设备、其他。状态可用待付款、进行中、已完成、已取消。校验失败时整批拒绝，确认后才会写入。
+
+## 开发与部署
+
+- Vue 3、Vue Router 5、Pinia 4、VueUse、Element Plus、Lucide
+- Vite 8、TypeScript 6、vue-tsc、Prettier
+- ECharts 6、Tiptap 3、DOMPurify、Papa Parse
+- Vitest、Playwright、GitHub Actions
+
+```sh
+npm test                         # 业务规则单元测试
+npm run build                    # 类型检查并生成 dist/
+npm run preview                  # 本地预览生产构建
+npx playwright install chromium  # 首次运行浏览器测试前安装
+npm run e2e                      # 使用构建产物测试
+npm run format                   # 格式化源文件
+```
+
+将 `dist/` 中的内容发布到静态站点，通过 HTTP(S) 访问。默认使用相对资源路径和 Hash 路由，支持根目录和项目子目录。兼容旧入口 `#/index`、`#/table`、`#/form`、`#/editor`。仓库中的检查工作流只运行验证，不会自动发布网站。
+
+## 最小复用示例
+
+项目中已配置 Element Plus 按需引入。新建一个 Vue 页面即可直接使用编辑器。
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import RichEditor from './components/RichEditor.vue'
+
+const html = ref('<p>欢迎使用编辑器</p>')
+</script>
+
+<template>
+  <RichEditor v-model="html" />
+</template>
+```
+
+示例假定页面在 `src/` 根目录。复制到其他项目时还需带上 `src/services/html.ts` 以及对应的依赖和样式变量。详见[接入指南](docs/integration.md)。
