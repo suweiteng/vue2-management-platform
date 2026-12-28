@@ -2,6 +2,10 @@
 
 一个可直接运行、方便拆用的中文后台管理模板。仓库沿用原名 `vue2-management-platform`。新版使用 **Vue 3 + TypeScript**，需要 Vue 2 和 UEditor 的项目可查看 `1.0` 分支（原提交 `851ea9e`）。
 
+**[在线体验 2.0](https://suweiteng.github.io/vue2-management-platform/)** · [订单管理](https://suweiteng.github.io/vue2-management-platform/#/orders) · [富文本编辑器](https://suweiteng.github.io/vue2-management-platform/#/articles) · [表单设计](https://suweiteng.github.io/vue2-management-platform/#/forms)
+
+在线演示无需注册。进入内容管理后点击“新建文章”即可试用编辑器。所有修改仅保存在当前浏览器中，不会影响其他访客。
+
 ![工作台，展示订单指标、成交趋势、分类与待办](docs/dashboard.png)
 
 [深色模式](docs/dark.png) · [富文本编辑器](docs/editor.png) · [表单设计](docs/form.png) · [接入业务系统](docs/integration.md)
