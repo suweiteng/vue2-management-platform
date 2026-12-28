@@ -1,0 +1,1 @@
+import{Bn as e,Kn as t,_i as n,bi as r,ur as i}from"./button-Dx7qWSkf.js";var a=t({__name:`Status`,props:{value:{}},setup(t){return(a,o)=>(i(),e(`span`,{class:n([`status`,{green:[`已完成`,`已发布`,`启用`,`低`].includes(t.value),orange:[`待付款`,`待处理`,`中`].includes(t.value),blue:t.value===`进行中`,red:[`高`,`停用`].includes(t.value)}])},r(t.value),3))}});export{a as t};
