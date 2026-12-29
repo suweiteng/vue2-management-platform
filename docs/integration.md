@@ -95,3 +95,7 @@ export async function listOrders(page: number, size: number, signal?: AbortSigna
 ### 旧项目迁移
 
 1.0 保留了 Vue 2、Element UI、Webpack 和 UEditor 的旧实现。2.0 的视图和状态管理已重写，旧页面不能直接覆盖新文件。迁移业务时先对齐字段、接口和权限，再将旧表格逻辑移动到订单页或新页面。UEditor 旧内容中的自定义标签、行内样式和历史图片地址需要在导入前单独检查。原来的静态 UE 目录、构建脚本和已编译 dist 文件无需复制。
+
+### 验证编辑器顶栏（#21）
+
+打开 `#/editor`，新建文章并输入数屏正文。滚动到文章中段，点击顶栏的全局搜索，再关闭弹窗。桌面和手机上都应能打开搜索并保留正文。修改编辑器或页面层级后，可在生产构建完成后运行 `npm run e2e -- e2e/editor-header.spec.ts` 复测。
