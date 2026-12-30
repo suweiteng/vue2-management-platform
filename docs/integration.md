@@ -96,6 +96,15 @@ export async function listOrders(page: number, size: number, signal?: AbortSigna
 
 1.0 保留了 Vue 2、Element UI、Webpack 和 UEditor 的旧实现。2.0 的视图和状态管理已重写，旧页面不能直接覆盖新文件。迁移业务时先对齐字段、接口和权限，再将旧表格逻辑移动到订单页或新页面。UEditor 旧内容中的自定义标签、行内样式和历史图片地址需要在导入前单独检查。原来的静态 UE 目录、构建脚本和已编译 dist 文件无需复制。
 
+### 从 UEditor 迁移到 Tiptap
+
+[PR #23](https://github.com/suweiteng/vue2-management-platform/pull/23) 涉及 1.0 中随 UEditor 分发的 `static/UE/third-party/jquery-1.10.2.js`。这份文件独立于 npm 依赖，旧构建目录也有副本。2.0 的 `RichEditor.vue` 使用 Tiptap，无需引入这些脚本。
+
+1. 移除旧入口中对 `static/UE/` 的导入和 `UEDITOR_HOME_URL` 配置。单独检查自定义插件对 `window.UE`、`window.jQuery` 的调用。
+2. 备份原始 HTML 和图片。先迁移少量样本，对照 `src/services/html.ts` 的白名单检查预览。行内样式和表格结构不会保留，旧图片相对路径需要重新映射。
+3. 将新版 `dist/` 发布到干净目录，避免覆盖部署时遗留旧脚本。切换前先核对用户上传的资源是否已独立保存。
+4. 执行 `npm run build` 和 `npm run e2e -- e2e/editor-migration.spec.ts`。测试检查旧资源路径及版本标记，并在阻止旧脚本加载的情况下从 `#/editor` 新建文章、输入和预览正文。
+
 ### 验证编辑器顶栏（#21）
 
 打开 `#/editor`，新建文章并输入数屏正文。滚动到文章中段，点击顶栏的全局搜索，再关闭弹窗。桌面和手机上都应能打开搜索并保留正文。修改编辑器或页面层级后，可在生产构建完成后运行 `npm run e2e -- e2e/editor-header.spec.ts` 复测。
