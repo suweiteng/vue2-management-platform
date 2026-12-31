@@ -8,7 +8,7 @@
 
 ![工作台，展示订单指标、成交趋势、分类与待办](docs/dashboard.png)
 
-[深色模式](docs/dark.png) · [富文本编辑器](docs/editor.png) · [表单设计](docs/form.png) · [接入业务系统](docs/integration.md)
+[深色模式](docs/dark.png) · [富文本编辑器](docs/editor.png) · [表单设计](docs/form.png) · [接入业务系统](docs/integration.md) · [贡献指南](CONTRIBUTING.md)
 
 ## 快速开始
 
