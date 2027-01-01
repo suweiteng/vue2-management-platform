@@ -2,6 +2,10 @@
 
 欢迎提交可复现的问题、文档改进和代码。当前开发分支是 `master`，使用 Vue 3 和 TypeScript。报告旧版问题时请注明是 `1.0` 还是当前版本。
 
+## 报告问题
+
+先[搜索已有问题](https://github.com/suweiteng/vue2-management-platform/issues)。如未找到相同问题，请使用[报告 Bug 表单](https://github.com/suweiteng/vue2-management-platform/issues/new?template=bug_report.yml)，填写版本、运行环境、最短复现步骤、预期结果和实际结果。提交前请移除截图、日志和正文中的令牌、个人信息及业务数据。
+
 ## 从干净目录跑通第一个测试
 
 准备 Git、Node.js 24 和 npm。在没有同名项目目录的位置执行以下命令。

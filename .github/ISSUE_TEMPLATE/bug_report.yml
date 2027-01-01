@@ -1,0 +1,58 @@
+name: 报告 Bug
+description: 提供复现步骤，帮助维护者定位页面、数据或构建问题。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[搜索已有问题](https://github.com/suweiteng/vue2-management-platform/issues)，避免重复报告。
+        **这里的内容会公开。** 请使用虚构数据，并从文字、截图和日志中移除密码、令牌、Cookie、联系方式和真实业务数据。
+  - type: input
+    id: version
+    attributes:
+      label: 项目版本
+      description: 本地项目可填写分支与 git rev-parse --short HEAD 的结果。使用在线演示时可填写访问日期。
+      placeholder: "例如 master @ 4dd6ced、1.0 或在线演示及日期"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 页面问题请填写系统、浏览器及版本。安装或构建问题请填写 Node.js 和 npm 版本。
+      placeholder: "例如 Windows 11、Chrome 140，或 Node.js 24、npm 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最短复现步骤
+      description: 从访问入口或安装命令开始，说明所用角色、输入内容和触发问题的操作。
+      placeholder: |
+        1. 用管理员角色进入内容管理，新建文章。
+        2. 输入足够滚动三屏的示例正文。
+        3. 滚动至中间，点击顶栏搜索。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+      placeholder: 点击搜索后应弹出全局搜索框。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 描述看到的现象和复现频率，可附脱敏后的错误信息或截图。
+      placeholder: 搜索框没有打开，光标移到了正文中。每次都能复现。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前检查
+      options:
+        - label: 我已确认正文、截图和日志中没有敏感信息。
+          required: true
