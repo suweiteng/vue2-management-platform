@@ -98,3 +98,5 @@ const html = ref('<p>欢迎使用编辑器</p>')
 本项目的原创代码采用 [BSD Zero Clause License（0BSD）](LICENSE)。你可以自由复制、修改、商用和再分发，包括在闭源产品中使用，无需署名或公开修改后的源码。
 
 第三方依赖及其资源仍适用各自的许可证。分发包含这些依赖的构建产物时，请遵守相应条款。
+
+运行 `npm run build` 时，Vite 会按实际打包的直接和传递依赖生成 `dist/THIRD_PARTY_LICENSES.txt`，构建时另附 Apache ECharts 的 NOTICE。部署时请将声明文件与 `index.html` 一起发布。在生产预览的「偏好设置」页点击「第三方许可声明」即可查看。自行加入的字体、图片和外部脚本需另行核对授权。

@@ -4,6 +4,7 @@ import { useAdmin, confirmAction } from '../stores/admin'
 import { download } from '../services/csv'
 import { day, seed } from '../domain'
 import { ElMessage } from 'element-plus'
+const production = import.meta.env.PROD
 const s = useAdmin(),
   name = ref(s.name)
 async function reset() {
@@ -63,6 +64,9 @@ function rename() {
         }}）。数据仅在当前浏览器和站点内保存，不会同步到服务器。请勿输入敏感信息。
       </p>
       <div class="row wrap">
+        <a v-if="production" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">
+          第三方许可声明
+        </a>
         <el-button @click="$router.push('/login')">切换账号</el-button>
         <template v-if="s.allowed('admin')">
           <el-button
